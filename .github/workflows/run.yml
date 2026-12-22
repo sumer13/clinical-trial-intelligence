@@ -1,0 +1,28 @@
+name: Run pipeline
+on: workflow_dispatch
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: mkdir -p data results
+      - run: pip install -r requirements.txt
+      - run: python src/fetch_trials.py --max-studies 20000 --out data/trials_raw.csv
+      - run: python src/train.py --data data/trials_raw.csv --out results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/
+      - name: Commit results to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add results/
+          git commit -m "Add pipeline results" || echo "nothing to commit"
+          git push
