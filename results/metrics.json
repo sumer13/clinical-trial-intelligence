@@ -1,0 +1,75 @@
+{
+  "TF-IDF + LogReg": {
+    "roc_auc": 0.6732,
+    "avg_precision": 0.2691
+  },
+  "XGBoost (design + extracted)": {
+    "roc_auc": 0.7745,
+    "avg_precision": 0.4952
+  },
+  "Blend": {
+    "roc_auc": 0.7839,
+    "avg_precision": 0.4676
+  },
+  "top_terms_terminated": [
+    "sodium",
+    "prior treatment",
+    "18 years",
+    "initial",
+    "lead",
+    "hospital",
+    "detectable",
+    "estrogen",
+    "contraindication",
+    "ecog performance",
+    "50 000",
+    "performed",
+    "focal",
+    "ecog",
+    "steroids"
+  ],
+  "top_terms_completed": [
+    "elective",
+    "past years",
+    "criteria healthy",
+    "topical",
+    "containing",
+    "teeth",
+    "target lesion",
+    "research",
+    "chinese",
+    "vaccination",
+    "cardiomyopathy",
+    "psoriasis",
+    "iv",
+    "hba1c",
+    "healthy"
+  ],
+  "n_studies": 20000,
+  "termination_rate_pct": 15.83,
+  "termination_rate_by_exclusion_quintile_pct": {
+    "Q1 (fewest)": 11.15,
+    "Q2": 13.35,
+    "Q3": 17.2,
+    "Q4": 18.22,
+    "Q5 (most)": 19.23
+  },
+  "xgb_feature_importance": {
+    "n_comorbid_exclusions": 0.03359999880194664,
+    "n_conditions": 0.03480000048875809,
+    "n_exclusion": 0.039000000804662704,
+    "n_lab_thresholds": 0.04129999876022339,
+    "elig_length": 0.04259999841451645,
+    "min_age_years": 0.04560000076889992,
+    "start_year": 0.048900000751018524,
+    "has_prior_tx_rule": 0.049300000071525574,
+    "is_blinded": 0.049800001084804535,
+    "n_inclusion": 0.051899999380111694,
+    "is_phase3": 0.05620000138878822,
+    "is_randomized": 0.05689999833703041,
+    "n_arms": 0.05889999866485596,
+    "is_industry": 0.06650000065565109,
+    "n_locations": 0.08780000358819962,
+    "log_enrollment": 0.2370000034570694
+  }
+}
